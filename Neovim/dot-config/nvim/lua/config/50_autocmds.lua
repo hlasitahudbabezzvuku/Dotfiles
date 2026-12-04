@@ -47,6 +47,16 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
     end,
 })
 
+-- Keep .nvim.lua trusted after edits, then restart
+vim.api.nvim_create_autocmd({ 'BufWritePost' }, {
+    group = augroup('trust_project_config'),
+    pattern = '.nvim.lua',
+    callback = function(args)
+        vim.secure.trust({ action = 'allow', path = args.file })
+        vim.cmd.restart()
+    end,
+})
+
 -- Set filetype for .env files
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
     group = augroup('env_filetype'),
