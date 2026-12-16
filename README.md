@@ -17,20 +17,3 @@ This repository contains my personal dotfiles from my laptop, Termux and RPi ser
 > [!NOTE]
 > This is the new repo I made after migrating from Hyprland in 2024. The old dotfiles from my Hyprland desktop are not available anymore.
 
-## Deployment
-
-I use **GNU Stow** to manage the symlinking of these configurations. Your distro will definitely have it packaged.
-
-To deploy a package:
-```bash
-stow <package>
-```
-
-To remove a package:
-```bash
-stow --delete <package>
-```
-
-> [!WARNING]
-> Sometimes you'll have to rerun `stow <package>`, because stow doesn't always link the whole directory, but just the individual files.
-

@@ -1,7 +1,0 @@
-[theme]
-mode = "dark"
-pure_black_dark = true
-
-[theme.templates]
-enable_builtin_templates = true
-builtin_ids = ["gtk3", "gtk4", "kcolorscheme", "niri"]

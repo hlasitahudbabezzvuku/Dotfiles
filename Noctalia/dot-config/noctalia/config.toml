@@ -1,9 +1,0 @@
-[include]
-autoload = false
-files = [
-    "shell/",
-    "services/",
-    "widgets/",
-    "desktop/",
-]
-

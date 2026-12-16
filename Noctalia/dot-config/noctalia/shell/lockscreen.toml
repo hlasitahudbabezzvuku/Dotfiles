@@ -1,8 +1,0 @@
-[lockscreen]
-enabled = true
-fingerprint = true
-allow_empty_password = true
-blurred_desktop = true
-
-[lockscreen_widgets]
-enabled = true

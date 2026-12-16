@@ -1,1 +1,0 @@
-        preLaunchTask = %s,
