@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+main::main ()
+{
+    echo "Hello World!"
+}
+
+main::main "${@}"
