@@ -8,6 +8,8 @@ if [[ ! "${BASH_VERSINFO[0]}" -ge 5 ]]; then
     exit 1
 fi
 
+trap log::trace EXIT
+
 ####################
 ### Library: Log ###
 ####################
@@ -38,10 +40,15 @@ log::error() {
 }
 
 log::trace() {
-    log::_print "trace" 2 "stack trace:"
-    for ((i = 0; i < ${#FUNCNAME[@]} - 2; i++)); do
-        printf '  [%s]: error in function %s at line %s\n' "${i}" "${FUNCNAME[i + 1]}()" "${BASH_LINENO[i]}" 1>&2
-    done
+    if [[ "${?}" != 0 && "${FUNCNAME[1]}" != "log::error" ]]; then
+        log::_print "trace" 1 "stack trace:"
+        for ((i = 1; i < ${#FUNCNAME[@]} - 1; i++)); do
+            printf '  [%s]: %s%s%s called from line %s\n' \
+                "$((${#FUNCNAME[@]} - 2 - i))" \
+                "$(log::_color 7)" "${FUNCNAME[i]}()" "$(log::_reset)" \
+                "${BASH_LINENO[i]}" 1>&2
+        done
+    fi
 }
 
 ####################
