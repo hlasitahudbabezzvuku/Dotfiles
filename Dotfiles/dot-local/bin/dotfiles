@@ -65,6 +65,10 @@ db::load() {
     done
 }
 
+db::size() {
+    return "${#DB__name_to_id[@]}"
+}
+
 ##################
 ### MOD: Check ###
 ##################
