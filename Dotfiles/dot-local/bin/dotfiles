@@ -96,6 +96,15 @@ db::size() {
     printf "%d" "${#DB__name_to_id[@]}"
 }
 
+db::get::id() {
+    printf "%s" "${DB__name_to_id["${1}"]}"
+}
+
+db::get::path() {
+    local -r ID="${DB__name_to_id["${1}"]}"
+    printf "%s" "${DB__id_to_path["${ID}"]}"
+}
+
 ####################
 ### MOD: Options ###
 ####################
