@@ -56,6 +56,15 @@ log::trace() {
 declare -A DB__name_to_id
 declare -A DB__id_to_path
 
+db::load() {
+    local ID=0
+
+    for dir in "${main__conf[repo]}"/*/; do
+        DB__name_to_id["$(basename "${dir}")"]="$((ID++))"
+        DB__id_to_path["${ID}"]="${dir}"
+    done
+}
+
 ##################
 ### MOD: Check ###
 ##################
@@ -107,7 +116,7 @@ opts::list() {
 ### MOD: Main ###
 #################
 
-declare -ra main__DEPS=("diff" "mktemp")
+declare -ra main__DEPS=("diff" "mktemp" "basename")
 declare -rA main__OPTS=(
     ["install"]="opts::install"
     ["in"]="opts::install"
@@ -124,6 +133,8 @@ declare -A main__conf=()
 main::main() {
     check::deps
     check::repo
+
+    db::load
 
     if [[ -z "${1+x}" ]]; then
         log::error "no option provided"
