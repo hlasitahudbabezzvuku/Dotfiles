@@ -49,26 +49,6 @@ log::trace() {
     done
 }
 
-#####################
-### LIB: Database ###
-#####################
-
-declare -A DB__name_to_id
-declare -A DB__id_to_path
-
-db::load() {
-    local ID=0
-
-    for dir in "${main__conf[repo]}"/*/; do
-        DB__name_to_id["$(basename "${dir}")"]="$((ID++))"
-        DB__id_to_path["${ID}"]="${dir}"
-    done
-}
-
-db::size() {
-    return "${#DB__name_to_id[@]}"
-}
-
 ##################
 ### MOD: Check ###
 ##################
@@ -94,6 +74,26 @@ check::repo() {
     if [[ ! -d "${main__conf[repo]}" ]]; then
         log::error "there is no initialized repository"
     fi
+}
+
+#####################
+### MOD: Database ###
+#####################
+
+declare -A DB__name_to_id
+declare -A DB__id_to_path
+
+db::load() {
+    local ID=0
+
+    for dir in "${main__conf[repo]}"/*/; do
+        DB__name_to_id["$(basename "${dir}")"]="$((ID++))"
+        DB__id_to_path["${ID}"]="${dir}"
+    done
+}
+
+db::size() {
+    printf "%d" "${#DB__name_to_id[@]}"
 }
 
 ####################
