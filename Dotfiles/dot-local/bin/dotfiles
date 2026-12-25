@@ -8,7 +8,7 @@ if [[ ! "${BASH_VERSINFO[0]}" -ge 5 ]]; then
     exit 1
 fi
 
-trap log::trace EXIT
+trap main::exit EXIT
 
 ################
 ### LIB: Log ###
@@ -40,15 +40,13 @@ log::error() {
 }
 
 log::trace() {
-    if [[ "${?}" != 0 && "${FUNCNAME[1]}" != "log::error" ]]; then
-        log::_print "trace" 1 "stack trace:"
-        for ((i = 1; i < ${#FUNCNAME[@]} - 1; i++)); do
-            printf '  [%s]: %s%s%s called from line %s\n' \
-                "$((${#FUNCNAME[@]} - 2 - i))" \
-                "$(log::_color 7)" "${FUNCNAME[i]}()" "$(log::_reset)" \
-                "${BASH_LINENO[i]}" 1>&2
-        done
-    fi
+    log::_print "trace" 1 "stack trace:"
+    for ((i = 1; i < ${#FUNCNAME[@]} - 1; i++)); do
+        printf '  [%s]: %s%s%s called from line %s\n' \
+            "$((${#FUNCNAME[@]} - 2 - i))" \
+            "$(log::_color 7)" "${FUNCNAME[i]}()" "$(log::_reset)" \
+            "${BASH_LINENO[i]}" 1>&2
+    done
 }
 
 #####################
@@ -136,6 +134,12 @@ main::main() {
     fi
 
     "${main__OPTS[${1}]}"
+}
+
+main::exit() {
+    if [[ "${?}" != 0 && "${FUNCNAME[1]}" != "log::error" ]]; then
+        log::trace
+    fi
 }
 
 main::main "${@}"
