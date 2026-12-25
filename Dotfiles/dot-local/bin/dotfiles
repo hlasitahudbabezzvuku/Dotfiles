@@ -56,8 +56,7 @@ log::trace() {
 #####################
 
 check::deps() {
-    declare -ra DEPS=("diff" "mktemp")
-    for dep in "${DEPS[@]}"; do
+    for dep in "${main__DEPS[@]}"; do
         if ! type -p "${dep}" &>/dev/null; then
             log::error "missing '${dep}' command"
         fi
@@ -83,6 +82,9 @@ check::repo() {
 ####################
 ### Module: Main ###
 ####################
+
+declare -ra main__DEPS=("diff" "mktemp")
+declare -rA main__OPTS=()
 
 main::main() {
     check::deps
