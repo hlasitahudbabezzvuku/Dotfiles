@@ -118,6 +118,16 @@ declare -rA main__OPTS=(
 main::main() {
     check::deps
     check::repo
+
+    if [[ -z "${1+x}" ]]; then
+        log::error "no option provided"
+    fi
+
+    if [[ -z "${main__OPTS[${1}]+x}" ]]; then
+        log::error "unknown option '${1}' provided"
+    fi
+
+    "${main__OPTS[${1}]}"
 }
 
 main::main "${@}"
