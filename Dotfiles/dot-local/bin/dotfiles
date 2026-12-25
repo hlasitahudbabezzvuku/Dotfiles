@@ -66,7 +66,7 @@ check::deps() {
 check::repo() {
     local repo
 
-    if [[ -z ${XDG_DATA_HOME} ]]; then
+    if [[ -z ${XDG_DATA_HOME+x} ]]; then
         repo="${HOME}/.local/dotfiles"
         log::warn "XDG_DATA_HOME not defined; falling back to ${repo}"
     else
