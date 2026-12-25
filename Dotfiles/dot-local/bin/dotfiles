@@ -51,11 +51,11 @@ log::trace() {
     fi
 }
 
-####################
-### Module: Main ###
-####################
+#####################
+### Module: Check ###
+#####################
 
-main::deps() {
+check::deps() {
     declare -ra DEPS=("diff")
     for dep in "${DEPS[@]}"; do
         if ! type -p "${dep}" &>/dev/null; then
@@ -64,8 +64,12 @@ main::deps() {
     done
 }
 
+####################
+### Module: Main ###
+####################
+
 main::main() {
-    main::deps
+    check::deps
 }
 
 main::main "${@}"
