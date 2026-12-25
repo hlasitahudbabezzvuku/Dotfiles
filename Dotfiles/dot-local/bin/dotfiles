@@ -65,17 +65,15 @@ check::deps() {
 }
 
 check::repo() {
-    local repo
-
     if [[ -z ${XDG_DATA_HOME+x} ]]; then
-        repo="${HOME}/.local/dotfiles"
-        log::warn "XDG_DATA_HOME not defined; falling back to ${repo}"
+        main__conf[repo]="${HOME}/.local/dotfiles"
+        log::warn "XDG_DATA_HOME not defined; falling back to ${main__conf[repo]}"
     else
-        repo="${XDG_DATA_HOME}/dotfiles"
-        log::info "using XDG_DATA_HOME; path is ${repo}"
+        main__conf[repo]="${XDG_DATA_HOME}/dotfiles"
+        log::info "using XDG_DATA_HOME; path is ${main__conf[repo]}"
     fi
 
-    if [[ ! -d "${repo}" ]]; then
+    if [[ ! -d "${main__conf[repo]}" ]]; then
         log::error "there is no initialized repository"
     fi
 }
@@ -115,6 +113,8 @@ declare -rA main__OPTS=(
     ["list"]="opts::list"
     ["ls"]="opts::list"
 )
+
+declare -A main__conf=()
 
 main::main() {
     check::deps
