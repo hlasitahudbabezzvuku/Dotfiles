@@ -39,6 +39,14 @@ log::error ()
     exit 1
 }
 
+log::trace ()
+{
+    log::_print "trace" 2 "stack trace:"
+    for ((i = 0; i < ${#FUNCNAME[@]} - 2; i++)); do
+        printf '  [%s]: error in function %s at line %s\n' "${i}" "${FUNCNAME[i + 1]}()" "${BASH_LINENO[i]}" 1>&2
+    done
+}
+
 
 ####################
 ### Module: Main ###
