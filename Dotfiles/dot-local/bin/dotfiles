@@ -61,6 +61,7 @@ check::deps() {
             log::error "missing '${dep}' command"
         fi
     done
+    log::info "all dependencies found"
 }
 
 check::repo() {
