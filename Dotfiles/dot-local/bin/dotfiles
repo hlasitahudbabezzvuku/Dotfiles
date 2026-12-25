@@ -64,12 +64,29 @@ check::deps() {
     done
 }
 
+check::repo() {
+    local repo
+
+    if [[ -z ${XDG_DATA_HOME} ]]; then
+        repo="${HOME}/.local/dotfiles"
+        log::warn "XDG_DATA_HOME not defined; falling back to ${repo}"
+    else
+        repo="${XDG_DATA_HOME}/dotfiles"
+        log::info "using XDG_DATA_HOME; path is ${repo}"
+    fi
+
+    if [[ ! -d "${repo}" ]]; then
+        log::error "there is no initialized repository"
+    fi
+}
+
 ####################
 ### Module: Main ###
 ####################
 
 main::main() {
     check::deps
+    check::repo
 }
 
 main::main "${@}"
