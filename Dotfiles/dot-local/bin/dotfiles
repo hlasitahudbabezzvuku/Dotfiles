@@ -84,11 +84,10 @@ declare -A DB__name_to_id
 declare -A DB__id_to_path
 
 db::load() {
-    local ID=0
-
+    local i=0
     for dir in "${main__conf[repo]}"/*/; do
-        DB__name_to_id["$(basename "${dir}")"]="$((ID++))"
-        DB__id_to_path["${ID}"]="${dir}"
+        DB__name_to_id["$(basename "${dir}")"]="$((i++))"
+        DB__id_to_path["${i}"]="${dir}"
     done
 }
 
