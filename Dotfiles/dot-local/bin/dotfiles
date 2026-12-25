@@ -55,8 +55,17 @@ log::trace() {
 ### Module: Main ###
 ####################
 
+main::deps() {
+    declare -ra DEPS=("diff")
+    for dep in "${DEPS[@]}"; do
+        if ! type -p "${dep}" &>/dev/null; then
+            log::error "missing '${dep}' command"
+        fi
+    done
+}
+
 main::main() {
-    echo "Hello World!"
+    main::deps
 }
 
 main::main "${@}"
