@@ -51,6 +51,13 @@ log::trace() {
     fi
 }
 
+#####################
+### LIB: Database ###
+#####################
+
+declare -A DB__name_to_id
+declare -A DB__id_to_path
+
 ##################
 ### MOD: Check ###
 ##################
