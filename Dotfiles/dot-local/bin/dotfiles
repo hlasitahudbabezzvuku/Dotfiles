@@ -79,12 +79,41 @@ check::repo() {
     fi
 }
 
+####################
+### MOD: Options ###
+####################
+
+opts::install() {
+    log::warn "NOT IMPLEMENTED"
+}
+
+opts::update() {
+    log::warn "NOT IMPLEMENTED"
+}
+
+opts::remove() {
+    log::warn "NOT IMPLEMENTED"
+}
+
+opts::list() {
+    log::warn "NOT IMPLEMENTED"
+}
+
 #################
 ### MOD: Main ###
 #################
 
 declare -ra main__DEPS=("diff" "mktemp")
-declare -rA main__OPTS=()
+declare -rA main__OPTS=(
+    ["install"]="opts::install"
+    ["in"]="opts::install"
+    ["update"]="opts::update"
+    ["up"]="opts::update"
+    ["remove"]="opts::remove"
+    ["rm"]="opts::remove"
+    ["list"]="opts::list"
+    ["ls"]="opts::list"
+)
 
 main::main() {
     check::deps
