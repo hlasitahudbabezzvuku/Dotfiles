@@ -1,0 +1,4 @@
+patterns-devel_C_C++_devel_C_C++
+neovim
+rust
+chezmoi
