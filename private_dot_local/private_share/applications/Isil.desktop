@@ -1,0 +1,17 @@
+[Desktop Entry]
+Name=Isil
+GenericName=Terminal entering Isil
+Comment=Terminal entering Isil
+Categories=Distrobox;System;Utility
+Exec=/usr/bin/distrobox enter  Isil
+Icon=/home/l3dnac3k/.local/share/icons/distrobox/opensuse-tumbleweed.png
+Keywords=distrobox;
+NoDisplay=false
+Terminal=true
+TryExec=/usr/bin/distrobox
+Type=Application
+Actions=Remove;
+
+[Desktop Action Remove]
+Name=Remove Isil from system
+Exec=/usr/bin/distrobox rm  Isil
