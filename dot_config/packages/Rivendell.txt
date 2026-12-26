@@ -1,0 +1,11 @@
+-nano
+-vim
+-screen
+nvidia-open-driver-G07-signed-kmp-meta
+nvidia-userspace-meta-G07
+patterns-kde-kde_plasma
+MozillaFirefox
+keepassxc
+steam
+keyd
+syncthing
